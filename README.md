@@ -1,5 +1,7 @@
 <div align="center">
 
+**Español** · [English](README.en.md)
+
 # 🏬 Almacén · Inventario, ventas y ganancias para pequeños negocios
 
 **Sistema completo para controlar el almacén, los costos, los precios y las ganancias. Funciona sin internet, trae su propia base de datos y se instala con un doble clic.**

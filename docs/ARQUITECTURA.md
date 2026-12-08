@@ -1,3 +1,5 @@
+**Español** · [English](ARCHITECTURE.md)
+
 # Arquitectura de Almacén
 
 Cómo está construido el sistema, dónde vive cada cosa y por qué se tomó cada decisión.
