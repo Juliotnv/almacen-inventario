@@ -1,0 +1,81 @@
+{
+  "name": "almacen-escritorio",
+  "productName": "Almacen",
+  "version": "1.0.0",
+  "description": "Sistema de Almacén y Control de Recursos",
+  "main": "main.js",
+  "author": "Mi Negocio",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "preparar": "node preparar.js",
+    "dist": "node preparar.js && electron-builder --win --x64",
+    "dist:portable": "node preparar.js && electron-builder --win portable --x64",
+    "probar": "node preparar.js && electron ."
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.negocio.almacen",
+    "productName": "Almacen",
+    "copyright": "Copyright © 2026",
+    "directories": {
+      "output": "instalador",
+      "buildResources": "recursos"
+    },
+    "files": [
+      "main.js",
+      "icono.png"
+    ],
+    "extraResources": [
+      {
+        "from": "app",
+        "to": "app",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../PUBLICAR-EN-INTERNET.bat",
+        "to": "PUBLICAR-EN-INTERNET.bat"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Almacen-Instalador-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Almacen",
+      "installerLanguages": [
+        "es_ES"
+      ],
+      "language": "1034"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.business"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office"
+    }
+  }
+}
